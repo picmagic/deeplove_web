@@ -201,7 +201,7 @@ const ChatRankPage = () => {
             <div className="mx-auto max-w-[480px]">
                 <div className="relative">
                 <Image
-                    src="/activity/new_year/banner-zh.png"
+                    src="/activity/new_year/banner-zh.webp"
                     alt="與你，歲歲年年"
                     width={1760}
                     height={1416}

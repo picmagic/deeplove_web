@@ -201,7 +201,7 @@ const ChatRankPageEn = () => {
             <div className="mx-auto max-w-[480px]">
                 <div className="relative">
                 <Image
-                    src="/activity/new_year/banner-en.png"
+                    src="/activity/new_year/banner-en.webp"
                     alt="Love at First Text"
                     width={1760}
                     height={1172}

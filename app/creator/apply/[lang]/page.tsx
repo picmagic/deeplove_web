@@ -3,20 +3,6 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { apiClient } from "@/lib/utils";
 
-declare global {
-    interface Window {
-        setUserInfo?: (data: { userId?: string | number; characterId?: string | number; token?: string }) => void;
-    }
-}
-
-// Pre-register before React mounts to avoid race with Flutter's onLoadStop
-let _pendingUserInfo: { userId?: string | number; characterId?: string | number; token?: string } | null = null;
-if (typeof window !== "undefined") {
-    window.setUserInfo = (data) => {
-        _pendingUserInfo = data;
-        if (data?.token) localStorage.setItem("dl_token", data.token);
-    };
-}
 
 const STATUS_PENDING = 0;
 const STATUS_APPROVED = 1;
@@ -115,22 +101,11 @@ const CreatorApplyPage = () => {
     }, [applyStatus]);
 
     useEffect(() => {
-        window.setUserInfo = (data) => {
-            if (!data) return;
-            if (data.token) {
-                localStorage.setItem("dl_token", data.token);
-                checkApplyStatus();
-            }
-        };
-        // Handle any call that arrived before this component mounted
-        if (_pendingUserInfo) {
-            const pending = _pendingUserInfo;
-            _pendingUserInfo = null;
-            if (pending.token) checkApplyStatus();
-        } else {
-            checkApplyStatus();
+        const injected = (window as any).__dl_userInfo as { token?: string } | undefined;
+        if (injected?.token) {
+            localStorage.setItem("dl_token", injected.token);
         }
-        return () => { delete window.setUserInfo; };
+        checkApplyStatus();
     }, []);
 
     const isPending = applyStatus === STATUS_PENDING;

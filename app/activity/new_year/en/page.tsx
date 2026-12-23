@@ -264,7 +264,7 @@ const ChatRankPageEn = () => {
                     <h2 className="text-[26px] font-bold leading-tight text-[#8f1f35]" style={serif}>
                         Global top 100
                     </h2>
-                    <p className="mt-2 text-[14px] text-[#8a7078]">Updated every 10 minutes · Amounts in Gems</p>
+                    <p className="mt-2 text-[14px] text-[#8a7078]">Amounts in Gems</p>
 
                     <div className="mt-3 overflow-hidden">
                         <div className="grid grid-cols-[44px_1fr_80px_88px] bg-[#fde6ea] px-3 py-3 text-[14px] font-bold text-[#8f1f35]">

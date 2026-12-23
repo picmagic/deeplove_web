@@ -260,7 +260,7 @@ const ChatRankPage = () => {
                     <SectionTitle>
                         全球熱聊榜 <span className="mx-1">•</span> TOP 100
                     </SectionTitle>
-                    <p className="mt-2 text-[13px] text-[#8a7070]">每 10 分鐘更新一次 · 單位：鑽石</p>
+                    <p className="mt-2 text-[13px] text-[#8a7070]">單位：鑽石</p>
 
                     <div className="mt-3 overflow-hidden rounded-md">
                         <div className="grid grid-cols-[48px_1fr_88px_88px] bg-[#fdeee0] px-3 py-3 text-[13px] text-[#8f1f35]">

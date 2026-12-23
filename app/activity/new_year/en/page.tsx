@@ -2,20 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
-import { ACCESS_KEY, ensureAuth, generateTraceId, getCommonParams, getToken } from '@/lib/utils'
-
-interface RankItem {
-    coin: number
-    icon: string
-    id: number
-    name: string
-}
-
-interface RankData {
-    list: RankItem[]
-    myCoin: number
-    myRank: number
-}
+import { useRankData } from '../useRankData'
 
 // Rebate rate by total Gems spent on chats
 const REBATE_TIERS = [
@@ -137,43 +124,12 @@ const RulesModal = ({ onClose }: { onClose: () => void }) => (
 )
 
 const ChatRankPageEn = () => {
-    const [data, setData] = useState<RankData | null>(null)
-    const [loading, setLoading] = useState(true)
-    const [error, setError] = useState(false)
+    const { data, loading, error } = useRankData()
     const [visible, setVisible] = useState(PAGE_SIZE)
     const [showRules, setShowRules] = useState(false)
 
     useEffect(() => {
         document.title = 'Love at First Text'
-        const load = async () => {
-            try {
-                await ensureAuth()
-                const url = new URL(`/api/proxy/${ACCESS_KEY}/user/chatCoin/rank`, window.location.origin)
-                const response = await fetch(url.toString(), {
-                    method: 'GET',
-                    headers: {
-                        'Authorization': `Bearer ${getToken() ?? ''}`,
-                        'YY-Basic-Params': JSON.stringify(getCommonParams()),
-                        'Accept': 'application/json',
-                        'traceId': generateTraceId(),
-                    },
-                })
-                if (!response.ok) throw new Error('request error')
-                const json = await response.json()
-                if (!json?.data) throw new Error('empty data')
-                setData({
-                    list: json.data.list ?? [],
-                    myCoin: json.data.myCoin ?? 0,
-                    myRank: json.data.myRank ?? 0,
-                })
-            } catch (e) {
-                console.error(e)
-                setError(true)
-            } finally {
-                setLoading(false)
-            }
-        }
-        load()
     }, [])
 
     const myCoin = data?.myCoin ?? 0

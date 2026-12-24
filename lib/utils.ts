@@ -122,11 +122,77 @@ export const ensureAuth = async (): Promise<string> => {
   return deviceLogin();
 };
 
+// ---------------------------------------------------------------------------
+// 兼容两种来源的登录信息
+//  1. App（Flutter WebView）打开：App 在 onLoadStop 后调用 window.setUserInfo 注入用户 token，
+//     页面把它存进 localStorage（dl_token）
+//  2. 浏览器直接访问：没有注入，本地没有 token 时走网页自己的设备登录（ensureAuth）
+// 页面统一用 `await getAuth()` 拿 { token, basicParams }，不用关心来源。
+// ---------------------------------------------------------------------------
+export interface AuthInfo {
+  token: string;
+  basicParams: string; // YY-Basic-Params 的 JSON 字符串
+}
+
+interface AppUserInfo {
+  userId?: string | number;
+  token?: string;
+  basicParams?: string;
+}
+
+declare global {
+  interface Window {
+    setUserInfo?: (info: AppUserInfo) => void;
+  }
+}
+
+const BASIC_PARAMS_KEY = 'dl_basic_params';
+
+let injected: AuthInfo | null = null;
+const injectListeners = new Set<(info: AuthInfo) => void>();
+
+// 模块加载时就注册，早于页面组件挂载，尽量不错过 App 的注入
+if (typeof window !== 'undefined') {
+  window.setUserInfo = (info) => {
+    if (!info?.token) return;
+    injected = {
+      token: info.token,
+      basicParams: info.basicParams || JSON.stringify(getCommonParams()),
+    };
+    setToken(injected.token); // 与其它页面共用 dl_token
+    localStorage.setItem(BASIC_PARAMS_KEY, injected.basicParams);
+    injectListeners.forEach((cb) => cb(injected as AuthInfo));
+  };
+}
+
+// 订阅注入事件（例如注入晚于页面首次请求时，用于重新拉取数据）。返回取消订阅函数
+export const onUserInfo = (cb: (info: AuthInfo) => void) => {
+  injectListeners.add(cb);
+  return () => {
+    injectListeners.delete(cb);
+  };
+};
+
+// 本地有 token 就直接用（App 注入过，或网页之前登录过）；没有才自己登录。
+// App 之后注入的 token 会覆盖本地 token，并通过 onUserInfo 通知页面重新拉取。
+export const getAuth = async (): Promise<AuthInfo> => {
+  if (injected) return injected;
+  if (!getToken()) await ensureAuth();
+  return {
+    token: getToken() ?? '',
+    basicParams:
+      localStorage.getItem(BASIC_PARAMS_KEY) || JSON.stringify(getCommonParams()),
+  };
+};
+
 // 请求拦截器：自动附带 token
 apiClient.interceptors.request.use((config) => {
   const token = getToken();
   if (token) {
     config.headers['Authorization'] = `Bearer ${token}`;
+  }
+  if (injected) {
+    config.headers['YY-Basic-Params'] = injected.basicParams;
   }
   config.headers['traceId'] = uuidv4();
   return config;

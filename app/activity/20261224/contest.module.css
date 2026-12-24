@@ -1,0 +1,65 @@
+/* 架空世界男主創作大賽：樣式限定在 .root 內，不影響其他頁面。 */
+.root { min-height: 100vh; background: #edeae4; }
+.root.en { background: #edeae4; }
+
+.zh { --bg: #f4f0e8; --accent: #164855; --line: #dfcba8; --wash: #e4ebe5; color: #213d43; font: 400 16px/1.65 'PingFang TC', 'Microsoft JhengHei', Arial, sans-serif; }
+.en { --bg: #131a2b; --accent: #ffdaac; --line: #645164; --wash: #252c42; color: #f3e9de; font: 400 16px/1.65 'Segoe UI', Arial, sans-serif; }
+
+.root * { box-sizing: border-box; }
+.root img { width: 100%; display: block; }
+
+.main { margin: auto; max-width: 560px; background: var(--bg); padding-bottom: 36px; }
+
+.header, .footer { text-align: center; }
+.header { padding-bottom: 26px; }
+.zh .header { padding-bottom: 9px; }
+.hero { margin: 0; background: var(--accent); }
+
+.root h2, .kicker { font: 600 22px/1.35 'Songti TC', 'PMingLiU', Georgia, serif; color: var(--accent); margin: 0 0 14px; text-wrap: balance; }
+.kicker { padding: 0 12px; margin: 16px 0 8px; }
+
+.section { margin: 0 6%; padding: 29px 0; position: relative; border-top: 1px solid var(--line); }
+.en .section::before {
+  content: ''; position: absolute; width: 12px; height: 12px; background: #b28c48; top: -6px; left: calc(50% - 6px);
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+}
+.zh .section { border-top: 0; padding: 17px 0 20px; }
+
+.root p { margin: 12px 0; }
+.root p:last-child, .root ul:last-child { margin-bottom: 0; }
+.section p { overflow-wrap: break-word; }
+
+/* 英文頭部說明 */
+.lead { max-width: 500px; margin: 25px auto 16px; text-align: center; font: 500 19px/1.9 Georgia, 'Songti TC', 'PMingLiU', serif; text-wrap: balance; letter-spacing: .025em; padding: 0 6%; }
+.offerText { width: 100%; margin: 14px auto 10px; text-align: center; white-space: nowrap; font-size: clamp(13px, 3.8vw, 17px); letter-spacing: .025em; }
+.date { display: table; margin: 10px auto 21px; padding: 6px 23px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 500 17px/1.6 Georgia, serif; letter-spacing: .12em; }
+
+/* 繁中頭部：墨跡圖 */
+.inkIntro { width: 91%; max-width: 445px; margin: 18px auto 17px; }
+.inkIntro img, .inkOffer img { width: 100%; height: auto; }
+.inkOffer { width: 88%; max-width: 392px; margin: 0 auto 13px; padding: 17px 10% 21px; background: url(/activity/20261224/zh-TW/brush-reward.png) center / 100% 100% no-repeat; }
+@media (min-width: 450px) { .inkOffer { padding-inline: 48px; } }
+.inkDate { display: table; margin: 0 auto 12px; border: 1px solid #668582; border-radius: 2px; padding: 5px 21px; color: #173b40; background: #dce8e2 url(/activity/20261224/zh-TW/brush-date.png) center / 113% 100% no-repeat; font: 600 17px/1.55 Georgia, serif; letter-spacing: .12em; white-space: nowrap; }
+.divider { display: block; width: 88%; height: clamp(33px, 9vw, 51px); margin: 0 auto; object-fit: fill; }
+.root img.flip { transform: scaleX(-1); }
+
+/* 表格、複製按鈕、列表 */
+.root table { border-collapse: collapse; width: 100%; text-align: right; font-variant-numeric: tabular-nums; margin: 15px 0; }
+.root td, .root th { padding: 9px 4px; border-bottom: 1px solid var(--line); font: inherit; color: inherit; }
+.root th { background: var(--wash); font-weight: 600; }
+.root td:first-child, .root th:first-child { text-align: left; }
+.ideas { margin-top: 18px; }
+.root .ideas th, .root .ideas td { text-align: left; vertical-align: top; padding: 12px 4px; }
+.root .ideas td:first-child { white-space: nowrap; padding-right: 10px; }
+.en .ideas td:first-child { white-space: normal; width: 40%; overflow-wrap: anywhere; }
+
+.copy { width: 100%; display: flex; justify-content: space-between; align-items: center; margin: 16px 0; background: var(--wash); padding: 10px 14px; }
+.copy span { user-select: all; -webkit-user-select: all; }
+.copy button { font: inherit; color: inherit; min-height: 44px; border: 1px solid currentColor; background: none; padding: 0 11px; cursor: pointer; border-radius: 6px; }
+.copy em { font: inherit; font-style: normal; }
+
+.root ul { padding-left: 20px; margin: 12px 0; }
+.root li { margin: 9px 0; }
+
+.footer { margin: 0 6%; padding-top: 24px; border-top: 1px solid var(--line); }
+.zh .footer { border: 0; padding-top: 16px; }
